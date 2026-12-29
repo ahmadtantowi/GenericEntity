@@ -27,5 +27,8 @@ jobs:
       - name: Build
         run: dotnet build GenericEntity.sln --configuration Release --no-restore
 
+      - name: Test
+        run: dotnet test GenericEntity.Tests/GenericEntity.Tests.csproj --configuration Release --no-build --no-restore
+
       - name: Report vulnerable dependencies
         run: dotnet list GenericEntity.sln package --vulnerable --include-transitive
