@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Zero-boilerplate `AppDbContext<TContext, TEntity>` base class with automatic entity registration and generic entity set access.
+- Multi-assembly entity and configuration discovery through `ApplyEntityRegistration<TEntity>()`.
+
+### Fixed
+
+- Entity configuration discovery now recognizes direct `IEntityTypeConfiguration<T>` implementations and configurations stored outside the entity assembly.
 
 ## [0.3.0] - 2026-12-30
 
