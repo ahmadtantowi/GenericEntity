@@ -21,11 +21,11 @@ Releases use GitHub Actions and [NuGet Trusted Publishing](https://learn.microso
    ```bash
    git switch master
    git pull --ff-only origin master
-   git tag v0.3.0
-   git push origin v0.3.0
+   git tag 0.3.0
+   git push origin 0.3.0
    ```
 
-   Replace `v0.3.0` with the new package version. The workflow rejects tags that do not exactly match `PackageVersion`.
+   Replace `0.3.0` with the new package version. Tags use no `v` prefix, matching the existing `0.1.0` and `0.2.0` tags. The workflow rejects tags that do not exactly match `PackageVersion`.
 
 3. Wait for restore, dependency audit, build, tests, and package generation to pass.
 4. Approve the `release` environment deployment. The publish job then obtains a one-hour NuGet API key and pushes the packaged artifact.

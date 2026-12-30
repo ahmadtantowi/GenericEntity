@@ -49,7 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Initial release: generic `AppDbContext<TContext>`, entity registration via `ApplyEntityRegistration()`, `IAppDbContext<TEntity>.Entity<TEntity>()`, entity builder property helpers, and a sample blog API.
 
-[Unreleased]: https://github.com/ahmadtantowi/GenericEntity/compare/v0.3.0...master
-[0.3.0]: https://github.com/ahmadtantowi/GenericEntity/releases/tag/v0.3.0
+[Unreleased]: https://github.com/ahmadtantowi/GenericEntity/compare/0.3.0...master
+[0.3.0]: https://github.com/ahmadtantowi/GenericEntity/releases/tag/0.3.0
 [0.2.0]: https://github.com/ahmadtantowi/GenericEntity/releases/tag/0.2.0
 [0.1.0]: https://github.com/ahmadtantowi/GenericEntity/releases/tag/0.1.0
