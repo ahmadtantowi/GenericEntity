@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using GenericEntity.Abstractions;
+using GenericEntity.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -25,5 +26,23 @@ namespace GenericEntity
         }
 
         protected abstract override void OnModelCreating(ModelBuilder modelBuilder);
+    }
+
+    public abstract class AppDbContext<TContext, TEntity> : AppDbContext<TContext>, IAppDbContext<TEntity>
+        where TContext : DbContext
+        where TEntity : class, IEntity
+    {
+        public AppDbContext() : base() { }
+        public AppDbContext(DbContextOptions<TContext> options) : base(options) { }
+
+        public DbSet<UEntity> Entity<UEntity>() where UEntity : class, TEntity
+        {
+            return Set<UEntity>();
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.ApplyEntityRegistration(typeof(TEntity), typeof(TContext).Assembly);
+        }
     }
 }

@@ -32,6 +32,29 @@ namespace GenericEntity.Tests
             Assert.Null(model.FindEntityType(typeof(ConfiguredTestEntity)));
         }
 
+        [Fact]
+        public void GenericAppDbContext_RegistersEntitiesAndCustomConfigurationWithoutOverrides()
+        {
+            using var context = new BoilerplateFreeTestDbContext(CreateOptions<BoilerplateFreeTestDbContext>());
+
+            var model = context.Model;
+            var configuredEntity = model.FindEntityType(typeof(ConfiguredTestEntity));
+
+            Assert.NotNull(model.FindEntityType(typeof(TestEntity)));
+            Assert.NotNull(configuredEntity);
+            Assert.Equal(42, configuredEntity.FindProperty(nameof(ConfiguredTestEntity.Name)).GetMaxLength());
+            Assert.Null(model.FindEntityType(typeof(OtherTestEntity)));
+        }
+
+        [Fact]
+        public void GenericAppDbContext_AllowsAdditionalModelCustomization()
+        {
+            using var context = new CustomizedBoilerplateFreeTestDbContext(CreateOptions<CustomizedBoilerplateFreeTestDbContext>());
+
+            Assert.NotNull(context.Model.FindEntityType(typeof(TestEntity)));
+            Assert.NotNull(context.Model.FindEntityType(typeof(AdditionalTestEntity)));
+        }
+
         private static DbContextOptions<TContext> CreateOptions<TContext>()
             where TContext : DbContext
         {

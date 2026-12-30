@@ -32,27 +32,25 @@ public class Blog : ISampleEntity
     public string Content { get; set; }
 }
 ```
-Forth, create db context class that inherit from `AppDbContext<TContext>` and implement interface db context that created before, where `TContext` is db context itself
+Forth, create db context class that inherit from `AppDbContext<TContext, TEntity>` and implement interface db context that created before, where `TContext` is db context itself and `TEntity` is interface of entity
 ```csharp
-public class SampleDbContext : AppDbContext<SampleDbContext>, ISampleDbContext
+public class SampleDbContext : AppDbContext<SampleDbContext, ISampleEntity>, ISampleDbContext
 {
     public SampleDbContext() : base() { }
     public SampleDbContext(DbContextOptions<SampleDbContext> options) : base(options) { }
-    
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        modelBuilder.ApplyEntityRegistration();
-    }
-
-    DbSet<UEntity> IAppDbContext<ISampleEntity>.Entity<UEntity>()
-    {
-        return Set<UEntity>();
-    }
 }
 ```
-__Note:__ You need to override `OnModelCreating` and `Entity` method like above to make this library work
+The base context automatically registers entity classes and their custom configurations, and implements `Entity<TEntity>()`.
 
-`ApplyEntityRegistration()` will make sure each class that implement interface entity (first step) is migrated into database, and `Set<T>` is to return field entity on db context.
+For additional model customization, override `OnModelCreating` and call the base implementation:
+```csharp
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    base.OnModelCreating(modelBuilder);
+
+    // Additional model configuration
+}
+```
 
 Lastly (optional), register interface db context and db context into service container
 ```csharp

@@ -17,15 +17,20 @@ namespace GenericEntity.Extensions
             var callerEntity = callerType.GetInterfaces()
                 .First(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IAppDbContext<>))
                 .GenericTypeArguments[0];
-            
-            source.ApplyConfigurationsFromAssembly(Assembly.GetCallingAssembly(), x 
-                => !(x.BaseType is null) 
-                && x.BaseType.GenericTypeArguments.Length != 0 
-                && callerEntity.IsAssignableFrom(x.BaseType.GenericTypeArguments[0]));
 
-            var assemblies = callerEntity.Assembly.GetTypes();
-            var entities = assemblies.Where(d => callerEntity.IsAssignableFrom(d) && !d.IsInterface);
-            
+            source.ApplyEntityRegistration(callerEntity, Assembly.GetCallingAssembly());
+        }
+
+        internal static void ApplyEntityRegistration(this ModelBuilder source, Type entityMarker, Assembly configurationAssembly)
+        {
+            source.ApplyConfigurationsFromAssembly(configurationAssembly, x
+                => !(x.BaseType is null)
+                && x.BaseType.GenericTypeArguments.Length != 0
+                && entityMarker.IsAssignableFrom(x.BaseType.GenericTypeArguments[0]));
+
+            var assemblies = entityMarker.Assembly.GetTypes();
+            var entities = assemblies.Where(d => entityMarker.IsAssignableFrom(d) && !d.IsInterface);
+
             foreach (var entity in entities)
             {
                 var configuration = assemblies
