@@ -14,6 +14,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 - Support multiple database
 - Cleaner query invoke
 - Multi-assembly entity and configuration discovery
+- Dependency injection registration helper
 
 ## Setup
 First, create interface that represent entity of database, then implement `IEntity`<br>
@@ -66,10 +67,12 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 ```
 Each supplied assembly is scanned for both marked entities and `IEntityTypeConfiguration<T>` implementations. The explicit assembly list replaces the default registration, so do not call `base.OnModelCreating` in this override.
 
-Lastly (optional), register interface db context and db context into service container
+Lastly (optional), register the db context and its contract into the service container
 ```csharp
-services.AddScoped<ISampleDbContext, SampleDbContext>();
+services.AddGenericEntityDbContext<SampleDbContext, ISampleDbContext>(
+    options => options.UseSqlite("Data Source=sample.db"));
 ```
+Both registrations resolve the same context instance within a scope. Optional `contextLifetime` and `optionsLifetime` parameters match EF Core's `AddDbContext` defaults.
 
 ## Usage
 Instead of inject db context instance (when using DI), you can inject interface db context (second step) into constructor

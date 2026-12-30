@@ -1,3 +1,4 @@
+using GenericEntity.Extensions;
 using GenericEntity.Sample.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,8 +9,8 @@ namespace GenericEntity.Sample.Extensions
     {
         public static IServiceCollection AddDatabase(this IServiceCollection services)
         {
-            services.AddDbContext<SampleDbContext>(options => options.UseSqlite("Data Source=sample.db"));
-            services.AddScoped<ISampleDbContext, SampleDbContext>();
+            services.AddGenericEntityDbContext<SampleDbContext, ISampleDbContext>(
+                options => options.UseSqlite("Data Source=sample.db"));
 
             return services;
         }
