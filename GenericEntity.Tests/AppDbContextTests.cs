@@ -56,6 +56,25 @@ namespace GenericEntity.Tests
             Assert.Equal(0, await appContext.Entity<TestEntity>().CountAsync());
         }
 
+        [Fact]
+        public async Task GenericAppDbContext_ExposesRegisteredEntitiesWithoutForwardingMethod()
+        {
+            await using var connection = new SqliteConnection("Data Source=:memory:");
+            await connection.OpenAsync();
+            var options = new DbContextOptionsBuilder<BoilerplateFreeTestDbContext>()
+                .UseSqlite(connection)
+                .Options;
+            await using var context = new BoilerplateFreeTestDbContext(options);
+            await context.Database.EnsureCreatedAsync();
+            IAppDbContext<ITestEntity> appContext = context;
+
+            appContext.Entity<TestEntity>().Add(new TestEntity { Name = "created" });
+            await context.SaveChangesAsync(CancellationToken.None);
+
+            context.ChangeTracker.Clear();
+            Assert.Equal("created", await appContext.Entity<TestEntity>().Select(x => x.Name).SingleAsync());
+        }
+
         private static async Task<TestDbContext> CreateContextAsync(SqliteConnection connection)
         {
             var options = new DbContextOptionsBuilder<TestDbContext>()

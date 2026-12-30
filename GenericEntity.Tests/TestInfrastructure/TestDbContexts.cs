@@ -69,4 +69,25 @@ namespace GenericEntity.Tests.TestInfrastructure
             return Set<TEntity>();
         }
     }
+
+    public class BoilerplateFreeTestDbContext : AppDbContext<BoilerplateFreeTestDbContext, ITestEntity>
+    {
+        public BoilerplateFreeTestDbContext(DbContextOptions<BoilerplateFreeTestDbContext> options) : base(options) { }
+    }
+
+    public class CustomizedBoilerplateFreeTestDbContext : AppDbContext<CustomizedBoilerplateFreeTestDbContext, ITestEntity>
+    {
+        public CustomizedBoilerplateFreeTestDbContext(DbContextOptions<CustomizedBoilerplateFreeTestDbContext> options) : base(options) { }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<AdditionalTestEntity>();
+        }
+    }
+
+    public class AdditionalTestEntity
+    {
+        public int Id { get; set; }
+    }
 }
