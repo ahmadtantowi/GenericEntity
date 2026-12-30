@@ -15,17 +15,17 @@ Releases use GitHub Actions and [NuGet Trusted Publishing](https://learn.microso
 
 ## Publish a release
 
-1. Update `PackageVersion` in `GenericEntity/GenericEntity.csproj` through a reviewed pull request. Merge it into `master`.
+1. Update `PackageVersion` in `GenericEntity/GenericEntity.csproj` and move the release notes in `CHANGELOG.md` from `Unreleased` to the new version through a reviewed pull request. Merge it into `master`.
 2. Create and push a matching tag:
 
    ```bash
    git switch master
    git pull --ff-only origin master
-   git tag v0.3.0
-   git push origin v0.3.0
+   git tag 0.3.0
+   git push origin 0.3.0
    ```
 
-   Replace `v0.3.0` with the new package version. The workflow rejects tags that do not exactly match `PackageVersion`.
+   Replace `0.3.0` with the new package version. Tags use no `v` prefix, matching the existing `0.1.0` and `0.2.0` tags. The workflow rejects tags that do not exactly match `PackageVersion`.
 
 3. Wait for restore, dependency audit, build, tests, and package generation to pass.
 4. Approve the `release` environment deployment. The publish job then obtains a one-hour NuGet API key and pushes the packaged artifact.

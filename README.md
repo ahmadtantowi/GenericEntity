@@ -3,6 +3,8 @@ A library to manage EF Core entity easier without adding `DbSet<T>` of every sin
 
 [![NuGet](https://img.shields.io/nuget/v/GenericEntity.svg?label=NuGet)](https://www.nuget.org/packages/GenericEntity)
 
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
 ## Requirements
 - .NET 10
 - EF Core 10

@@ -3,11 +3,11 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - '*'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing release tag (for example, v0.3.0)'
+        description: 'Existing release tag (for example, 0.3.0)'
         required: true
         type: string
 
@@ -40,8 +40,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           package_version="$(dotnet msbuild GenericEntity/GenericEntity.csproj -getProperty:PackageVersion)"
-          release_version="${RELEASE_TAG#v}"
-          if [[ "$RELEASE_TAG" != v* || "$package_version" != "$release_version" ]]; then
+          if [[ "$RELEASE_TAG" != "$package_version" ]]; then
             echo "Release tag '$RELEASE_TAG' does not match package version '$package_version'."
             exit 1
           fi
