@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Zero-boilerplate `AppDbContext<TContext, TEntity>` base class with automatic entity registration and generic entity set access.
 - Multi-assembly entity and configuration discovery through `ApplyEntityRegistration<TEntity>()`.
+- `AddGenericEntityDbContext<TContext, TContract>()` for registering a context and its contract with the same service lifetime.
 
 ### Fixed
 
