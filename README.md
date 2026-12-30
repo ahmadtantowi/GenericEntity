@@ -13,6 +13,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 - No need to write each entity field on DbContext
 - Support multiple database
 - Cleaner query invoke
+- Multi-assembly entity and configuration discovery
 
 ## Setup
 First, create interface that represent entity of database, then implement `IEntity`<br>
@@ -51,6 +52,19 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
     // Additional model configuration
 }
 ```
+
+### Multiple assemblies
+By default, entity registration scans the entity marker and db context assemblies. Pass additional assemblies to the generic registration method when entities or configurations are split across projects:
+```csharp
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.ApplyEntityRegistration<ISampleEntity>(
+        typeof(ISampleEntity).Assembly,
+        typeof(SampleDbContext).Assembly,
+        typeof(ExternalEntity).Assembly);
+}
+```
+Each supplied assembly is scanned for both marked entities and `IEntityTypeConfiguration<T>` implementations. The explicit assembly list replaces the default registration, so do not call `base.OnModelCreating` in this override.
 
 Lastly (optional), register interface db context and db context into service container
 ```csharp

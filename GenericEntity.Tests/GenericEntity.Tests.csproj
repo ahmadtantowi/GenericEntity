@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../GenericEntity/GenericEntity.csproj" />
+    <ProjectReference Include="../GenericEntity.Tests.ExternalEntities/GenericEntity.Tests.ExternalEntities.csproj" />
   </ItemGroup>
 
 </Project>

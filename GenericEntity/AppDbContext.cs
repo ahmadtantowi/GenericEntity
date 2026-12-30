@@ -42,7 +42,7 @@ namespace GenericEntity
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyEntityRegistration(typeof(TEntity), typeof(TContext).Assembly);
+            modelBuilder.ApplyEntityRegistration<TEntity>(typeof(TEntity).Assembly, typeof(TContext).Assembly);
         }
     }
 }
